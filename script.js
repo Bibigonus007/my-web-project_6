@@ -7,22 +7,26 @@ const projects = [
     {
         id: 1,
         title: "Portfolio Website",
-        tech: "HTML/CSS"
+        tech: "HTML/CSS",
+        year: 2024
     },
     {
         id: 2,
         title: "Educational Game",
-        tech: "Python"
+        tech: "Python",
+        year: 2025
     },
     {
         id: 3,
         title: "Interactive Website",
-        tech: "JavaScript"
+        tech: "JavaScript",
+        year: 2026
     },
     {
         id: 4,
         title: "Student Research",
-        tech: "Education"
+        tech: "Education",
+        year: 2026
     }
 ];
 
@@ -33,6 +37,7 @@ function createProjectCard(project) {
         <article class="project-card">
             <h3>${project.title}</h3>
             <p>${project.tech}</p>
+            <p class="project-year">Year: ${project.year}</p>
         </article>
     `;
 }
@@ -41,10 +46,37 @@ function createProjectCard(project) {
 
 const container = document.querySelector('#projects-container');
 const searchInput = document.querySelector('#search-input');
+const sortButton = document.querySelector('#sort-projects');
 
-// 4. RENDER PROJECTS
+let sortDirection = null;
 
-function renderProjects(list) {
+// 4. GET PROJECTS IN THE SELECTED ORDER
+
+function getVisibleProjects() {
+    const value = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : '';
+
+    let visibleProjects = projects.filter(project =>
+        project.title.toLowerCase().includes(value) ||
+        project.tech.toLowerCase().includes(value)
+    );
+
+    // Sort a copy so the original projects array is not changed.
+    if (sortDirection !== null) {
+        visibleProjects = [...visibleProjects].sort((a, b) => {
+            return sortDirection === 'newest'
+                ? b.year - a.year
+                : a.year - b.year;
+        });
+    }
+
+    return visibleProjects;
+}
+
+// 5. RENDER PROJECTS
+
+function renderProjects(list = getVisibleProjects()) {
     if (!container) return;
 
     if (list.length === 0) {
@@ -58,26 +90,33 @@ function renderProjects(list) {
         .join('');
 }
 
-// Display all projects
+renderProjects();
 
-renderProjects(projects);
-
-// 5. SEARCH FILTER
+// 6. SEARCH FILTER
 
 if (searchInput) {
     searchInput.addEventListener('input', () => {
-        const value = searchInput.value.trim().toLowerCase();
-
-        const filtered = projects.filter(project =>
-            project.title.toLowerCase().includes(value) ||
-            project.tech.toLowerCase().includes(value)
-        );
-
-        renderProjects(filtered);
+        renderProjects();
     });
 }
 
-// 6. THEME TOGGLE
+// 7. SORT PROJECTS BY YEAR
+
+if (sortButton) {
+    sortButton.addEventListener('click', () => {
+        sortDirection = sortDirection === 'newest'
+            ? 'oldest'
+            : 'newest';
+
+        sortButton.textContent = sortDirection === 'newest'
+            ? 'Sort by year: newest first'
+            : 'Sort by year: oldest first';
+
+        renderProjects();
+    });
+}
+
+// 8. THEME TOGGLE
 
 const themeBtn = document.querySelector('#theme-toggle');
 
@@ -87,15 +126,22 @@ if (themeBtn) {
     });
 }
 
-// 7. MODAL WINDOW
+// 9. MODAL WINDOW
 
 const openBtn = document.querySelector('#open-modal');
 const closeBtn = document.querySelector('#close-modal');
 const modal = document.querySelector('#modal');
 const nameInput = document.querySelector('#user-name');
 
-if (openBtn && closeBtn && modal) {
+function closeModal() {
+    if (!modal || !openBtn) return;
 
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    openBtn.focus();
+}
+
+if (openBtn && closeBtn && modal) {
     openBtn.addEventListener('click', () => {
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
@@ -105,30 +151,23 @@ if (openBtn && closeBtn && modal) {
         }
     });
 
-    closeBtn.addEventListener('click', () => {
-        modal.classList.remove('is-open');
-        modal.setAttribute('aria-hidden', 'true');
-        openBtn.focus();
-    });
+    closeBtn.addEventListener('click', closeModal);
 
     document.addEventListener('keydown', (event) => {
         if (
             event.key === 'Escape' &&
             modal.classList.contains('is-open')
         ) {
-            modal.classList.remove('is-open');
-            modal.setAttribute('aria-hidden', 'true');
-            openBtn.focus();
+            closeModal();
         }
     });
 }
 
-// 8. FORM VALIDATION
+// 10. FORM VALIDATION
 
 const form = document.querySelector('#contact-form');
 
 if (form && nameInput && modal && openBtn) {
-
     form.addEventListener('submit', (event) => {
         event.preventDefault();
 
@@ -138,12 +177,7 @@ if (form && nameInput && modal && openBtn) {
             alert("Form submitted successfully!");
 
             form.reset();
-
-            modal.classList.remove('is-open');
-            modal.setAttribute('aria-hidden', 'true');
-
-            openBtn.focus();
+            closeModal();
         }
     });
 }
-
