@@ -177,6 +177,7 @@ if (form && nameInput && modal && openBtn) {
             alert("Form submitted successfully!");
 
             form.reset();
+            
             closeModal();
         }
     });
