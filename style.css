@@ -1,21 +1,38 @@
+
 /* THEME COLORS */
 :root {
     --page-bg: #f1f5f9;
     --text-color: #1e293b;
     --heading-color: #1e40af;
     --link-color: #1d4ed8;
+
     --header-bg: #1e40af;
+    --header-text: #ffffff;
     --nav-bg: #1e3a8a;
+    --nav-text: #ffffff;
+
     --section-bg: #ffffff;
     --card-bg: #eff6ff;
     --card-border: #bfdbfe;
+
     --input-bg: #ffffff;
     --input-text: #1e293b;
+    --input-border: #64748b;
     --placeholder-color: #64748b;
+
+    --button-bg: #1d4ed8;
+    --button-hover-bg: #1e40af;
+    --button-text: #ffffff;
+
     --modal-bg: #ffffff;
     --modal-text: #111827;
+
     --footer-bg: #172554;
+    --footer-text: #ffffff;
+
     --focus-color: #111827;
+    --skip-link-bg: #ffffff;
+    --skip-link-text: #111827;
 }
 
 html {
@@ -65,7 +82,7 @@ h2 {
 
 header {
     background-color: var(--header-bg);
-    color: #ffffff;
+    color: var(--header-text);
     text-align: center;
     padding: 2rem 1rem;
 }
@@ -94,7 +111,7 @@ nav ul {
 }
 
 nav a {
-    color: #ffffff;
+    color: var(--nav-text);
     text-decoration: none;
     font-weight: 600;
 }
@@ -112,13 +129,13 @@ button {
     padding: 0.7rem 1.2rem;
     border: none;
     border-radius: 0.5rem;
-    background-color: #1d4ed8;
-    color: #ffffff;
+    background-color: var(--button-bg);
+    color: var(--button-text);
     cursor: pointer;
 }
 
 button:hover {
-    background-color: #1e40af;
+    background-color: var(--button-hover-bg);
 }
 
 /* MAIN CONTENT */
@@ -154,7 +171,7 @@ section h2 {
     font-size: 1rem;
     color: var(--input-text);
     background-color: var(--input-bg);
-    border: 1px solid #64748b;
+    border: 1px solid var(--input-border);
     border-radius: 0.5rem;
 }
 
@@ -249,37 +266,53 @@ a {
     padding: 0.7rem;
     color: var(--input-text);
     background-color: var(--input-bg);
-    border: 1px solid #64748b;
+    border: 1px solid var(--input-border);
     border-radius: 0.4rem;
     font: inherit;
 }
 
-/* DARK THEME: change theme variables only */
+/* DARK THEME: change variables only */
 
 .dark-theme {
     --page-bg: #111827;
     --text-color: #f9fafb;
     --heading-color: #93c5fd;
     --link-color: #8ab4f8;
+
     --header-bg: #172554;
+    --header-text: #ffffff;
     --nav-bg: #0f172a;
+    --nav-text: #ffffff;
+
     --section-bg: #1f2937;
     --card-bg: #334155;
     --card-border: #64748b;
+
     --input-bg: #334155;
     --input-text: #ffffff;
+    --input-border: #94a3b8;
     --placeholder-color: #cbd5e1;
+
+    --button-bg: #2563eb;
+    --button-hover-bg: #1d4ed8;
+    --button-text: #ffffff;
+
     --modal-bg: #1f2937;
     --modal-text: #f9fafb;
+
     --footer-bg: #0f172a;
+    --footer-text: #ffffff;
+
     --focus-color: #ffffff;
+    --skip-link-bg: #1f2937;
+    --skip-link-text: #ffffff;
 }
 
 /* FOOTER */
 
 footer {
     background-color: var(--footer-bg);
-    color: #ffffff;
+    color: var(--footer-text);
     text-align: center;
     padding: 1.5rem 1rem;
 }
@@ -290,8 +323,8 @@ footer {
     position: absolute;
     top: -5rem;
     left: 1rem;
-    background-color: #ffffff;
-    color: #111827;
+    background-color: var(--skip-link-bg);
+    color: var(--skip-link-text);
     padding: 0.7rem;
     z-index: 200;
 }
